@@ -112,6 +112,12 @@ public class PlaywrightManager_7
 			// Absolute path for the file 'PagePrint.png'
 			page.screenshot(new Page.ScreenshotOptions().setPath(Paths.get("D:/screenshots/PagePrint.png")));
 			
+			// Close the browser instance (this automatically closes all associated pages, contexts, and frees up resources)
+			browser.close();
+
+			// Shut down the Playwright driver.
+			playwright.close();
+			
 			// The try-with-resources block automatically closes the browser and playwright instances cleanly when it finishes.
 		}
 		catch (Exception e) 
