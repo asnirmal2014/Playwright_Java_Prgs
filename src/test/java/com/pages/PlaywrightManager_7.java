@@ -68,6 +68,7 @@ public class PlaywrightManager_7
 		}
 		
 		
+		// To maximize the browser window
 		try (Playwright playwright = Playwright.create()) 
 		{
 			// Launch Chromium with the "--start-maximized" argument
@@ -75,6 +76,11 @@ public class PlaywrightManager_7
 				new BrowserType.LaunchOptions()
 					.setHeadless(false)
 					.setArgs(Arrays.asList("--start-maximized")));
+			/*
+				// Standard usage with object arrays
+            	String[] fruits = {"Apple", "Banana", "Cherry"};
+            	List<String> list = Arrays.asList(fruits);
+			*/
 			
 			// Create a BrowserContext with viewport set to 'null' 
 			// This prevents Playwright from forcing a default viewport size (e.g., 1280x720)
@@ -86,7 +92,6 @@ public class PlaywrightManager_7
 			page.navigate("https://playwright.dev/");
 			page.waitForTimeout(3000);
 			System.out.println("Title: " + page.title());
-			
 			
 			// PlaywrightAssertions.assertThat(page).hasTitle(Pattern.compile("Playwright"));
 			PlaywrightAssertions.assertThat(page).hasTitle(Pattern.compile("Fast and reliable end-to-end testing for modern web apps | Playwright"));
