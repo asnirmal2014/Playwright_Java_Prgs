@@ -33,6 +33,35 @@ public class PlaywrightManager_6
 		browser.close();
 		*/
 		
+		/*
+		// Create a new Playwright instance
+		Playwright playwright = Playwright.create();
+
+		// Select the Chromium browser type (you could also use playwright.firefox() or playwright.webkit())
+		BrowserType browserType = playwright.chromium();
+
+		// Launch the browser instance (by default, this launches in headless mode unless configured otherwise)
+		Browser browser = browserType.launch();
+
+		// The browser.newContext(): Opens a fresh session without writing browsing data to disk. It is much faster and lighter than launching a whole new browser process.
+		// BrowserContext: Holds its own cookies, local/session storage, permissions, cache, and network routing. Pages (tabs) inside the same context share state, while separate contexts stay isolated from each other.
+		// BrowserContext browserContext = ...: Stores that session in a typed Java variable so you can open pages (browserContext.newPage()), manage storage/permissions, or close the session (browserContext.close()).
+		// Create a new Browser Context (acts like a fresh Incognito/Private window with isolated cookies, cache, and storage)
+		BrowserContext browserContext = browser.newContext();
+
+		// Create a new Page (represents a single tab or popup within the browser context)
+		Page page = browserContext.newPage();
+
+		// Navigate the page to the specified URL (waits for the 'load' event by default)
+		page.navigate("http://example.com");
+
+		// Close the browser instance (this automatically closes all associated pages, contexts, and frees up resources)
+		browser.close();
+		
+		// playwright.close(): Shut down the Playwright driver.
+		playwright.close();
+		*/
+		
 		try (Playwright playwright = Playwright.create()) 
 		{
 			// Launch Chromium with the "--start-maximized" argument
