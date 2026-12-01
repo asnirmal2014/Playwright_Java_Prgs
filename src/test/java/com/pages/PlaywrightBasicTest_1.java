@@ -13,10 +13,10 @@ public class PlaywrightBasicTest_1
 {
     public static void main(String[] args) 
     {
-        // 1. Create a Playwright instance (using try-with-resources to auto-close)
+        // Create a Playwright instance (using try-with-resources to auto-close)
         try (Playwright playwright = Playwright.create()) 
         {
-            // 2. Launch the browser (Chromium, Firefox, or WebKit)
+            // Launch the browser (Chromium, Firefox, or WebKit)
             // setHeadless(false) opens the actual browser UI so you can see it working
             Browser browser = playwright.chromium().launch(new BrowserType.LaunchOptions()
                     .setHeadless(false) 
@@ -52,8 +52,7 @@ public class PlaywrightBasicTest_1
 
             System.out.println("Test completed successfully! Check 'playwright_screenshot.png'.");
             
-            // Note: The try-with-resources block automatically closes the browser 
-            // and playwright instances cleanly when it finishes.
+            // The try-with-resources block automatically closes the browser and playwright instances cleanly when it finishes.
         } 
         catch (Exception e) 
         {
