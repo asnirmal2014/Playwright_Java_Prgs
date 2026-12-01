@@ -50,7 +50,8 @@ public class PlaywrightManager_7
 			// Create a new Browser Context (acts like a fresh Incognito/Private window with isolated cookies, cache, and storage)
 			BrowserContext browserContext = browser.newContext();
 	
-			// Create a new Page (represents a single tab or popup within the browser context)
+			// Create a new Page which represents a single tab or popup within the browser context
+			// Create a new page from the browser context and not directly from the browser
 			Page page = browserContext.newPage();
 	
 			// Navigate the page to the specified URL (waits for the 'load' event by default)
@@ -69,8 +70,11 @@ public class PlaywrightManager_7
 		
 		
 		// To maximize the browser window
+		// Create a new Playwright instance
 		try (Playwright playwright = Playwright.create()) 
 		{
+			// Select the Chromium browser type (you could also use playwright.firefox() or playwright.webkit())
+			// Launch the browser instance (by default, this launches in headless mode unless configured otherwise)
 			// Launch Chromium with the "--start-maximized" argument
 			Browser browser = playwright.chromium().launch(
 				new BrowserType.LaunchOptions()
@@ -82,13 +86,19 @@ public class PlaywrightManager_7
             	List<String> list = Arrays.asList(fruits);
 			*/
 			
+			// The browser.newContext(): Opens a fresh session without writing browsing data to disk. It is much faster and lighter than launching a whole new browser process.
+			// BrowserContext: Holds its own cookies, local/session storage, permissions, cache, and network routing. Pages (tabs) inside the same context share state, while separate contexts stay isolated from each other.
+			// BrowserContext browserContext = ...: Stores that session in a typed Java variable so you can open pages (browserContext.newPage()), manage storage/permissions, or close the session (browserContext.close()).
+			// Create a new Browser Context (acts like a fresh Incognito/Private window with isolated cookies, cache, and storage)
 			// Create a BrowserContext with viewport set to 'null' 
 			// This prevents Playwright from forcing a default viewport size (e.g., 1280x720)
-			BrowserContext context = browser.newContext(new Browser.NewContextOptions().setViewportSize(null));
+			BrowserContext rowserContext = browser.newContext(new Browser.NewContextOptions().setViewportSize(null));
 			
-			// Create a new page from the context and not directly from the browser
-			Page page = context.newPage();
+			// Create a new Page which represents a single tab or popup within the browser context
+			// Create a new page from the browser context and not directly from the browser
+			Page page = rowserContext.newPage();
 			
+			// Navigate the page to the specified URL (waits for the 'load' event by default)
 			page.navigate("https://playwright.dev/");
 			page.waitForTimeout(3000);
 			System.out.println("Title: " + page.title());
