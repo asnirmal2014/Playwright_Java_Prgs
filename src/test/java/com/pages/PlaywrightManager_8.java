@@ -69,7 +69,7 @@ public class PlaywrightManager_8
 		}
 		
 		
-		// To maximize the browser window
+		// To maximize the browser window with full maximize
 		// Create a new Playwright instance
 		try (Playwright playwright = Playwright.create()) 
 		{
