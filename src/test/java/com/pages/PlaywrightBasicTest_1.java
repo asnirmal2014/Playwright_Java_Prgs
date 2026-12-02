@@ -13,6 +13,40 @@ public class PlaywrightBasicTest_1
 {
     public static void main(String[] args) 
     {
+    	
+    	/*
+		Playwright playwright = Playwright.create();
+		BrowserType browserType = playwright.chromium();
+		Browser browser = browserType.launch();
+		Page page = browser.newPage();
+		page.navigate("http://example.com");
+		browser.close(); 
+		*/
+		
+		/*
+		Playwright playwright = Playwright.create();
+		BrowserType browserType = playwright.chromium();
+		Browser browser = browserType.launch();
+		BrowserContext browserContext = browser.newContext();
+		Page page = browserContext.newPage();
+		page.navigate("http://example.com");
+		browser.close();
+		*/
+		
+		/*
+		Playwright playwright = Playwright.create();
+            
+		Browser browser = playwright.chromium().launch(new BrowserType.LaunchOptions()
+        	.setHeadless(false)  // Set headless to false
+			.setArgs(Arrays.asList("--start-maximized")));
+                
+        BrowserContext context = browser.newContext(new Browser.NewContextOptions()
+        	.setViewportSize(null));
+            
+		Page page = context.newPage();
+        page.navigate("https://example.com"); 
+		*/
+    	
         // Create a Playwright instance (using try-with-resources to auto-close)
         try (Playwright playwright = Playwright.create()) 
         {

@@ -33,6 +33,20 @@ public class PlaywrightManager_7
 		browser.close();
 		*/
 		
+		/*
+		Playwright playwright = Playwright.create();
+            
+		Browser browser = playwright.chromium().launch(new BrowserType.LaunchOptions()
+        	.setHeadless(false)  // Set headless to false
+			.setArgs(Arrays.asList("--start-maximized")));
+                
+        BrowserContext context = browser.newContext(new Browser.NewContextOptions()
+        	.setViewportSize(null));
+            
+		Page page = context.newPage();
+        page.navigate("https://example.com"); 
+		*/
+		
 		try
 		{
 			// Create a new Playwright instance
