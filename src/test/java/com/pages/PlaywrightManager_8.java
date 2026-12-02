@@ -1,7 +1,8 @@
 package com.pages;
 
 import java.nio.file.Paths;
-import java.util.Arrays;                        
+import java.util.Arrays;
+import java.util.List;
 import java.util.regex.Pattern;
 import com.microsoft.playwright.Browser;
 import com.microsoft.playwright.BrowserContext; 
@@ -76,10 +77,18 @@ public class PlaywrightManager_8
 			// Select the Chromium browser type (you could also use playwright.firefox() or playwright.webkit())
 			// Launch the browser instance (by default, this launches in headless mode unless configured otherwise)
 			// Launch Chromium with the "--start-maximized" argument
+			/*
 			Browser browser = playwright.chromium().launch(
 				new BrowserType.LaunchOptions()
 					.setHeadless(false)
 					.setArgs(Arrays.asList("--start-maximized")));
+			*/
+			
+			Browser browser = playwright.chromium().launch(
+					new BrowserType.LaunchOptions()
+						.setHeadless(false)
+						.setArgs(List.of("--start-maximized")));
+			
 			/*
 				// Standard usage with object arrays
             	String[] fruits = {"Apple", "Banana", "Cherry"};
